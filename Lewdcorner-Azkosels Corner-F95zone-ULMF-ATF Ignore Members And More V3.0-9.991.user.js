@@ -1,9 +1,32 @@
 // ==UserScript==
 // @name         Lewdcorner/Azkosels Corner/F95zone/ULMF/ATF Ignore Members And More V3.0
 // @namespace    http://tampermonkey.net
-// @version      9.9993
+// @version      9.9996
 // @description  ignore members and more in xenforo forums
 // @author       You
+// @match        https://lewdcorner.com/milestones/*
+// @match        https://new.lewdcorner.com/milestones/*
+// @match        https://lewdcorner.com/spotlight/*
+// @match        https://lewdcorner.com/discord-feeds/*
+// @match        https://new.lewdcorner.com/discord-feeds/*
+// @match        https://lewdcorner.com/developers/*
+// @match        https://new.lewdcorner.com/developers/*
+// @match        https://lewdcorner.com/ideas/*
+// @match        https://new.lewdcorner.com/ideas/*
+// @match        https://new.lewdcorner.com/spotlight/*
+// @match        https://lewdcorner.com/bounties/*
+// @match        https://new.lewdcorner.com/bounties/*
+// @match        https://lewdcorner.com/my-games/*
+// @match        https://new.lewdcorner.com/my-games/*
+// @match        https://lewdcorner.com/collectibles/*
+// @match        https://new.lewdcorner.com/collectibles/*
+// @match        https://lewdcorner.com/raffle/*
+// @match        https://new.lewdcorner.com/raffle/*
+// @match        https://lewdcorner.com/dev-tracker/*
+// @match        https://new.lewdcorner.com/dev-tracker/*
+// @match        https://lewdcorner.com/staff/*
+// @match        https://new.lewdcorner.com/staff/*
+// @match        https://new.lewdcorner.com/rewards/*
 // @match        https://lewdcorner.com/threads/*
 // @match        https://lewdcorner.com/direct-messages/*
 // @match        https://new.lewdcorner.com/threads/*
@@ -1812,6 +1835,20 @@ if (homePage.startsWith("https://f95zone.to/sam/latest_alpha/")) {
     });
 } else if (swLC("/latest-updatesv2") || swLC("/latest-updates")) {
     function ignoreLCLuGames2() {
+         $(".lu6-tile .lu6-labels span").each(function( index ) {
+            var html = $(this).html().trim();
+            if (ignoreTags.includes(html)) {
+                //alert(html);
+                $(this).closest(".lu6-tile").remove();
+            }
+         });
+         $(".lu6-tile .lu6-tag").each(function( index ) {
+            var html = $(this).html().trim();
+            if (ignoreTags.includes(html)) {
+                //alert(html);
+                $(this).closest(".lu6-tile").remove();
+            }
+         });
          $(".lcCardMediaBadges .lcCardBadge").each(function( index ) {
             var html = $(this).html().trim();
             if (ignoreTags.includes(html)) {
@@ -1834,6 +1871,14 @@ if (homePage.startsWith("https://f95zone.to/sam/latest_alpha/")) {
             }
         });
         if (ignoreDevs.length > 0) {
+           $(".lu6-tile .lu6-dev").each(function( index ) {
+                var html = $(this).html().trim();
+                //alert(html);
+                if (ignoreDevs.includes(html) || (useKeywordAll && ignoreDevs.includes("all"))) {
+                    //alert(html);
+                    $(this).closest(".lu6-tile").remove();
+                }
+            });
             $(".lcCardHoverDetails .lcCardHoverCreatorName strong").each(function( index ) {
                 var html = $(this).html().trim();
                 //alert(html);
@@ -2199,7 +2244,7 @@ if (ignoreLCBanners.length > 0) {
 }
 
 if (ignoreLCBadges || (ignoreLCBadgesMembers.includes("all") && useKeywordAll)) {
-   GM_addStyle("div.featuredBadges.featuredBadges--message { display: none !important; }", "6");
+   GM_addStyle(".lcbPins, div.featuredBadges.featuredBadges--message { display: none !important; }", "6");
 }
 
 if (ignoreLCWhiteSpaceSoMuchYouCan) {
@@ -2251,7 +2296,7 @@ GM_addStyle('a.reset_sig_lc_r, a.set_sig_lc_r { font-size: '+fontSize+'px !impor
 GM_addStyle('a.add_tags, a.set_r, a.reset_badges_lc_r, a.set_badges_lc_r, a.reset_expand_lc_r, a.set_expand_lc_r, .reset_c_sep, .lc-postActionStart a.add_tags, .lc-postActionStart a.set_r, .lc-postActionStart a.reset_badges_lc_r, .lc-postActionStart a.set_badges_lc_r, .lc-postActionStart a.reset_expand_lc_r, .lc-postActionStart a.set_expand_lc_r, .lc-postActionStart .reset_c_sep { font-size: '+fontSize+'px !important; display: inline-block !important; padding: 0px !important; margin: 0px !important; line-height: '+fontSize+'px !important; ' +linkColor+' }', "1208");
 GM_addStyle('.message-attribution-main a.hide_xenforo_all_hide, .message-attribution-main a.hide_xenforo_all_show, .actionBar-set actionBar-set--internal a.hide_xenforo_all_hide, .actionBar-set actionBar-set--internal a.hide_xenforo_all_show { font-size: '+fontSize+'px !important; display: inline-block !important; padding: 0px !important; margin: 0px !important; line-height: '+fontSize+'px !important; color: unset !important;', '1216');
 GM_addStyle('.message-actionBar .actionBar-set { font-size: 13px !important }', '1205');
-GM_addStyle("div.featuredBadges.featuredBadges--message.none { display: none !important; }", "1206");
+GM_addStyle(".lcbPins.none, div.featuredBadges.featuredBadges--message.none { display: none !important; }", "1206");
 if (isLC) {
     GM_addStyle("html#XF body[data-template='thread_view'] .message-attribution-main.open { display: inline-block !important; }", "900000");
 }
@@ -2364,7 +2409,7 @@ window.addEventListener("load", function() {
     elements.forEach((userItem) => {
         var author = $(userItem).data("author");
         if (isLC) {
-            $(userItem).find("div.featuredBadges.featuredBadges--message").each(function() {
+            $(userItem).find(".lcbPins, div.featuredBadges.featuredBadges--message").each(function() {
                 if (ignoreLCBadgesMembers.includes(author)) {
                    $(this).toggleClass("none", true);
                 } else {

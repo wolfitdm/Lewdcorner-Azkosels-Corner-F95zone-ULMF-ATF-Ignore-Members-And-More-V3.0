@@ -1,10 +1,12 @@
 // ==UserScript==
 // @name         Lewdcorner/Azkosels Corner/F95zone/ULMF/ATF Ignore Members And More V3.0
 // @namespace    http://tampermonkey.net
-// @version      9.9997
+// @version      9.9998
 // @description  ignore members and more in xenforo forums
 // @author       You
 // @match        https://lewdcorner.com/milestones/*
+// @match        https://lewdcorner.com/members-plus/*
+// @match        https://new.lewdcorner.com/members-plus/*<
 // @match        https://lewdcorner.com/casino/*
 // @match        https://new.lewdcorner.com/milestones/*
 // @match        https://lewdcorner.com/spotlight/*

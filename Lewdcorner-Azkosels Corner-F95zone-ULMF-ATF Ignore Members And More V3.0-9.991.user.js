@@ -1,10 +1,11 @@
 // ==UserScript==
 // @name         Lewdcorner/Azkosels Corner/F95zone/ULMF/ATF Ignore Members And More V3.0
 // @namespace    http://tampermonkey.net
-// @version      9.9996
+// @version      9.9997
 // @description  ignore members and more in xenforo forums
 // @author       You
 // @match        https://lewdcorner.com/milestones/*
+// @match        https://lewdcorner.com/casino/*
 // @match        https://new.lewdcorner.com/milestones/*
 // @match        https://lewdcorner.com/spotlight/*
 // @match        https://lewdcorner.com/discord-feeds/*
@@ -13,6 +14,7 @@
 // @match        https://new.lewdcorner.com/developers/*
 // @match        https://lewdcorner.com/ideas/*
 // @match        https://new.lewdcorner.com/ideas/*
+// @match        https://new.lewdcorner.com/casino/*
 // @match        https://new.lewdcorner.com/spotlight/*
 // @match        https://lewdcorner.com/bounties/*
 // @match        https://new.lewdcorner.com/bounties/*
@@ -360,11 +362,11 @@ function ewLC(site, usePrefix) {
     }
 }
 
-var isLCEconomy = swLC("/economy/");
+var isLCEconomy = swLC("/economy/") || swLC("/casino/");
 function alwaysClaimInterestF() {
     lcEnableDisabledButtonsInEconomy = getBoolValue("lcEnableDisabledButtonsInEconomy");
     var isLCEconomyAllowed = lcEnableDisabledButtonsInEconomy && isLCEconomy;
-    var isLCCasino = ewLC("?section=games", false);
+    var isLCCasino = ewLC("?section=games", false) || swLC("/casino/");
     var isLCVault = ewLC("?section=vault", false);
     isLCEconomyAllowed = isLCEconomyAllowed && (isLCCasino || isLCVault);
     if (isLCEconomyAllowed) {

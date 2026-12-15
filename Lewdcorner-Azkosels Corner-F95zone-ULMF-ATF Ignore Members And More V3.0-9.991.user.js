@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Lewdcorner/Azkosels Corner/F95zone/ULMF/ATF Ignore Members And More V3.0
 // @namespace    http://tampermonkey.net
-// @version      9.9998
+// @version      9.99999
 // @description  ignore members and more in xenforo forums
 // @author       You
 // @match        https://lewdcorner.com/milestones/*
@@ -2427,6 +2427,9 @@ window.addEventListener("load", function() {
         $(userItem).find("aside.message-signature").on("click", function(event) {
             var target = $(event.target);
             if (target.is("a") || target.is("iframe") || target.is("img") || target.is('[data-src]')) {
+                return;
+            }
+            if (target.hasClass("lcc-sig-toggle") || target.closest(".lcc-sig-toggle").length > 0) {
                 return;
             }
             if (target.closest('a').length > 0 || target.closest("button").length > 0 || target.closest('[class^="bbCode"], [class*=" bbCode"]').length > 0) {

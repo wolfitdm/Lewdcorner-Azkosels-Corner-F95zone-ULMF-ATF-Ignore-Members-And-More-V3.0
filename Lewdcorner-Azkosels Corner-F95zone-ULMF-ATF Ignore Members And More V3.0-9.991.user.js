@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Lewdcorner/Azkosels Corner/F95zone/ULMF/ATF Ignore Members And More V3.0
 // @namespace    http://tampermonkey.net
-// @version      9.99999
+// @version      9.999991
 // @description  ignore members and more in xenforo forums
 // @author       You
 // @match        https://lewdcorner.com/milestones/*
@@ -2024,7 +2024,7 @@ if (homePage.startsWith("https://f95zone.to/sam/latest_alpha/")) {
 } else if (swLC("/forums/") || homePage.startsWith("https://f95zone.to/forums/") || homePage.startsWith("https://allthefallen.moe/forum/index.php?forums/") || homePage.startsWith("https://ulmf.org/forums/")) {
     ignoreMembersCSS();
     function ignoreGames1() {
-         $(".structItem-title a.labelLink span, .lcGameCard-mediaBadgeLeft span, .lcGameCard-hoverPanel .lcGameCard-tags .tagList .js-tagList a, .lcForumCard .lcForumCardBody .lcForumCardTitle a span, .lcForumCard .lcForumCardBody .lcForumCardTags .lcForumCardTag").each(function( index ) {
+         $(".structItem-title a.labelLink span, .lcGameCard-mediaBadgeLeft span, .lcGameCard-hoverPanel .lcGameCard-tags .tagList .js-tagList a, .lcstGrid-tags .lcstGrid-tag, .lcstGrid-card .lcstGrid-body .lcstGrid-title a span, .lcForumCard .lcForumCardBody .lcForumCardTitle a span, .lcForumCard .lcForumCardBody .lcForumCardTags .lcForumCardTag").each(function( index ) {
             var html = $(this).html().trim();
             //alert(html);
             if (ignoreTags.includes(html)) {
@@ -2032,6 +2032,7 @@ if (homePage.startsWith("https://f95zone.to/sam/latest_alpha/")) {
                 var removedEle = $(this).closest(".lcGameThumbRow");
                 var removedEle2 = $(this).closest(".structItem--thread");
                 var removedEle3 = $(this).closest(".lcForumCard");
+                var removedEle4 = $(this).closest(".lcstGrid-card");
                 if (removedEle.length > 0) {
                     removedEle.remove();
                 }
@@ -2041,10 +2042,13 @@ if (homePage.startsWith("https://f95zone.to/sam/latest_alpha/")) {
                 if (removedEle3.length > 0) {
                     removedEle3.remove();
                 }
+                if (removedEle4.length > 0) {
+                    removedEle4.remove();
+                }
             }
         }).cone("click", ignoreTagByClick);
         if (ignoreDevs.length > 0) {
-            $(".structItem-title a.labelLink + a, .lcGameCard-title a, .lcForumCard .lcForumCardBody .lcForumCardTitle a").each(function( index ) {
+            $(".structItem-title a.labelLink + a, .lcGameCard-title a, .lcForumCard .lcForumCardBody .lcForumCardTitle a, .lcstGrid-card .lcstGrid-body .lcstGrid-title a").each(function( index ) {
                 var html = $(this).text().trim();
                 //alert(html);
                 ignoreDevs.forEach((element4) => {
@@ -2054,6 +2058,7 @@ if (homePage.startsWith("https://f95zone.to/sam/latest_alpha/")) {
                        var removedEle = $(this).closest(".lcGameThumbRow");
                        var removedEle2 = $(this).closest(".structItem--thread");
                        var removedEle3 = $(this).closest(".lcForumCard");
+                       var removedEle4 = $(this).closest(".lcstGrid-card");
                        if (removedEle.length > 0) {
                            removedEle.remove();
                        }
@@ -2062,6 +2067,9 @@ if (homePage.startsWith("https://f95zone.to/sam/latest_alpha/")) {
                        }
                        if (removedEle3.length > 0) {
                            removedEle3.remove();
+                       }
+                       if (removedEle4.length > 0) {
+                           removedEle4.remove();
                        }
                    }
                 });
